@@ -1,0 +1,71 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:library_app/core/widget/snackbar.dart';
+import 'package:library_app/services/auth_services.dart';
+
+class LoginController extends GetxController {
+  final emailcontroller = TextEditingController();
+  final passwordcontroller = TextEditingController();
+  final AuthServices authServices = AuthServices();
+
+  var email = ''.obs;
+  var password = ''.obs;
+  var isObsecure = true.obs;
+  var isLoading = false.obs;
+
+  void obsecure() {
+    isObsecure.value = !isObsecure.value;
+  }
+
+  void submit() async {
+    final email = emailcontroller.text.trim();
+    final password = passwordcontroller.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      showSnack("Error", "Please fill the fields", Colors.red);
+      return;
+    } else if (!GetUtils.isEmail(email)) {
+      showSnack("Error", "Enter the valid email", Colors.red);
+      return;
+    } else if (password.length < 8) {
+      showSnack(
+        "Error",
+        "Enter the password more than 8 characters",
+        Colors.red,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      await authServices.login(email, password);
+      isLoading.value = false;
+
+      showSnack("Success", "Login successful!", Colors.green);
+    } catch (e) {
+      isLoading.value = false;
+      showSnack("Error", "Invalid Data", Colors.red);
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    emailcontroller.addListener(() {
+      email.value = emailcontroller.text;
+    });
+    passwordcontroller.addListener(() {
+      password.value = passwordcontroller.text;
+    });
+  }
+
+  @override
+  void onClose() {
+    emailcontroller.dispose();
+    passwordcontroller.dispose();
+
+    super.onClose();
+  }
+}
