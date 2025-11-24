@@ -16,34 +16,26 @@ Project ini dibuat sebagai latihan CRUD dengan struktur kode yang rapi dan seder
 ### 1️⃣ READ – Menampilkan Semua Buku
 Menampilkan seluruh daftar buku dari MockAPI.
 
-```md
-
 ---
 
 ### 2️⃣ READ BY USER – Menampilkan Buku Berdasarkan User Login
 Mengambil buku berdasarkan `user_id` yang tersimpan di Hive.
-
-```md
 
 ---
 
 ### 3️⃣ CREATE – Tambah Buku Baru
 Fitur untuk menambah data buku baru menggunakan form.
 
-```md
 
 ---
 
 ### 4️⃣ UPDATE – Edit Buku
 Update data buku menggunakan endpoint:
 
-```md
-
 ---
 
 ### 5️⃣ DELETE – Hapus Buku
 Menghapus data buku berdasarkan ID.
-```md
 
 ---
 
