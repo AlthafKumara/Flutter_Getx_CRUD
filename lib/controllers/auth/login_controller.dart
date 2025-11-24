@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:library_app/core/widget/snackbar.dart';
+import 'package:library_app/core/widget/dialog.dart';
+import 'package:library_app/routes/route_name.dart';
 import 'package:library_app/services/auth_services.dart';
 
 class LoginController extends GetxController {
@@ -42,10 +43,13 @@ class LoginController extends GetxController {
       await authServices.login(email, password);
       isLoading.value = false;
 
+      Get.offAllNamed(RouteName.home);
+
       showSnack("Success", "Login successful!", Colors.green);
     } catch (e) {
       isLoading.value = false;
-      showSnack("Error", "Invalid Data", Colors.red);
+      showSnack("Error", "Invalid Data : $e", Colors.red);
+      print(e);
     }
   }
 

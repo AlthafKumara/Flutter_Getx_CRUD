@@ -10,6 +10,7 @@ class CustomTextField extends StatelessWidget {
   final String label;
   final Widget? suffixIcon;
   final bool? obscureText;
+  final int? maxLines;
   final void Function(String) onChanged;
   final TextEditingController controller;
   final String? Function(String?)? validator;
@@ -25,6 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.suffixIcon,
     this.obscureText,
     this.validator,
+    this.maxLines,
   });
 
   @override
@@ -38,6 +40,7 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: 16.h),
         TextFormField(
+          maxLines: maxLines ?? 1,
           obscureText: obscureText ?? false,
           controller: controller,
           onChanged: (value) => onChanged(value),

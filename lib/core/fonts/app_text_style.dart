@@ -44,6 +44,12 @@ class AppTextStyle {
     fontWeight: FontWeight.w500,
   );
 
+  static TextStyle bodyPrimaryVerySmall = TextStyle(
+    color: AppColor.primary,
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w500,
+  );
+
   static TextStyle headerWhite2 = TextStyle(
     color: AppColor.white,
     fontSize: 40.sp,
@@ -58,7 +64,7 @@ class AppTextStyle {
 
   static TextStyle bodyWhiteMedium = TextStyle(
     color: AppColor.white,
-    fontSize: 40.sp,
+    fontSize: 20.sp,
     fontWeight: FontWeight.w500,
   );
 }

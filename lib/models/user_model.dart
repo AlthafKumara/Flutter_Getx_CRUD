@@ -5,7 +5,7 @@ part 'user_model.g.dart';
 @HiveType(typeId: 1)
 class UserModel {
   @HiveField(0)
-  String id;
+  int id;
 
   @HiveField(1)
   String name;
@@ -25,7 +25,7 @@ class UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'],
+      id: int.parse(json['id'].toString()), // json['id'],
       name: json['name'],
       email: json['email'],
       password: json['password'],

@@ -8,14 +8,13 @@ import 'package:library_app/routes/route_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
 
   // INTEGRASI HIVE
-
   await Hive.initFlutter();
-
   Hive.registerAdapter(UserModelAdapter());
-  await Hive.openBox("userbox");
+  await Hive.openBox<UserModel>("user");
+
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {

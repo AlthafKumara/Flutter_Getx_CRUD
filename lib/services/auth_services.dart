@@ -45,10 +45,6 @@ class AuthServices {
       if (response.data == null) {
         throw Exception("Failed to register");
       }
-      final user = UserModel.fromJson(response.data);
-
-      final box = Hive.box<UserModel>("user");
-      box.put("currentUser", user);
 
       return response;
     } on DioException catch (e) {

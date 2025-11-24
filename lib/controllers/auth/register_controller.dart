@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:library_app/core/widget/snackbar.dart';
+import 'package:library_app/core/widget/dialog.dart';
+import 'package:library_app/routes/route_name.dart';
 import 'package:library_app/services/auth_services.dart';
 
 class RegisterController extends GetxController {
@@ -43,9 +44,15 @@ class RegisterController extends GetxController {
       passwordcontroller.clear();
       usernamecontroller.clear();
 
-      showSnack("Success", "Registration successful!", Colors.green);
-      
+      showSnack(
+        "Success",
+        "Registration successful!, please login again",
+        Colors.green,
+      );
 
+      await Future.delayed(Duration(seconds: 2), () {
+        Get.offNamed(RouteName.login);
+      });
     } catch (e) {
       isLoading.value = false;
       showSnack("Error", "Invalid Data", Colors.red);
